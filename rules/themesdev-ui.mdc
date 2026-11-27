@@ -1,0 +1,15 @@
+---
+description: Use themes.dev UI (shadcn/ui blocks, components, app screens, page templates) when building or changing interface sections
+alwaysApply: false
+---
+
+# themes.dev UI
+
+When the user asks for a page section, an app screen or a whole page (hero, pricing, testimonials, FAQ, footer, sign-in form, dashboard, CRM screen, landing page), look in themes.dev UI before writing it from scratch.
+
+1. Search by what the section is for or how it looks, in English: `search_items` with "pricing table", "testimonials quotes", "hero with photo". Use `list_items` with `kind` (`ui`, `block`, `app`, `template`) or `category` to browse.
+2. Call `show_item` and look at the thumbnail before you pick. Blocks in one category come from different demo businesses and differ in style. For a whole page, a page template is the coherent choice.
+3. Call `install_item` and run the shadcn command it returns in the project. The tool itself changes nothing.
+4. Replace the demo copy and photos. A block's title is the made-up business it was filled in for (Nestwerk, Jackdaw, Bordje), not the user's.
+
+Free items install without an account or key. UI Pro items need the user's key from https://www.themes.dev/account/, sent to the server as `Authorization: Bearer <key>`. If an item is Pro and there is no key, say so and offer a free item that fits.
