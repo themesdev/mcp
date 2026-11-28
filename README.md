@@ -16,6 +16,16 @@
   <a href="https://github.com/themesdev/ui">Free blocks repo</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/themesdev/mcp/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/themesdev/mcp?style=flat-square"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-black?style=flat-square"></a>
+  <img alt="No key needed" src="https://img.shields.io/badge/key-not%20needed-black?style=flat-square">
+</p>
+
+<p align="center"><b>Install in one line (Claude Code):</b> <code>claude mcp add --transport http themesdev https://www.themes.dev/mcp</code></p>
+
+<p align="center">If this makes your editor better at UI, a star on this repo helps others find it.</p>
+
 ---
 
 This repo is the Cursor plugin for the themes.dev MCP server: the server config, a Cursor rule and an agent skill. The server runs at `https://www.themes.dev/mcp` (streamable HTTP). There is nothing to install or run locally.
