@@ -1,15 +1,21 @@
 ---
-description: Use themes.dev UI (shadcn/ui blocks, components, app screens, page templates) when building or changing interface sections
+description: Use themes.dev UI (React/shadcn across 4 primitive bases + Rust/MiniJinja SSR blocks, components, app screens, page templates, section-shell) when building or changing interface sections
 alwaysApply: false
 ---
 
 # themes.dev UI
 
-When the user asks for a page section, an app screen or a whole page (hero, pricing, testimonials, FAQ, footer, sign-in form, dashboard, CRM screen, landing page), look in themes.dev UI before writing it from scratch.
+When the user asks for a page section, an app screen or a whole page (hero, pricing, price comparison, testimonials, FAQ, footer, sign-in form, dashboard, CRM screen, landing page) in React/shadcn, Astro, HTML, or Rust/MiniJinja SSR, look in themes.dev UI before writing it from scratch.
 
-1. Search by what the section is for or how it looks, in English: `search_items` with "pricing table", "testimonials quotes", "hero with photo". Use `list_items` with `kind` (`ui`, `block`, `app`, `template`) or `category` to browse.
-2. Call `show_item` and look at the thumbnail before you pick. Blocks in one category come from different demo businesses and differ in style. For a whole page, a page template is the coherent choice.
-3. Call `install_item` and run the shadcn command it returns in the project. The tool itself changes nothing.
-4. Replace the demo copy and photos. A block's title is the made-up business it was filled in for (Nestwerk, Jackdaw, Bordje), not the user's.
+1. Search by what the section is for or how it looks, in English: `search_items` with "pricing table", "testimonials quotes", "comparison hero", "hero with photo" (pass `target: "minijinja"` for Rust/MiniJinja projects). Use `list_items` with `kind` (`ui`, `block`, `app`, `template`, `skill`, `layout`), `category`, `target: "minijinja"`, or `containerQueries: true` to browse.
+2. Call `show_item` and look at the thumbnail before you pick. Blocks in one category come from different demo businesses and differ in style. Pass `base` (`"base"`, `"radix"`, `"aria"`, `"ui-sdk"`, or `"minijinja"`) to match the project's primitive base or SSR target. For a whole page, a page template is the coherent choice.
+3. Call `install_item` with the matching `base` / `target` and run the command it returns (`npx @themesdev/cli` or `npx shadcn@latest`) in the project root. The tool itself changes nothing.
+4. For **Rust / MiniJinja SSR** projects (`Cargo.toml`, no `package.json` needed):
+   - Initialize once with `npx @themesdev/cli init --target minijinja --templates templates/blocks --css static/css` (add `--shared-prefix blocks/_shared` when the MiniJinja loader root is the parent folder, or `--no-token-bridge` if the site defines shadcn tokens itself).
+   - Install blocks with `npx @themesdev/cli add <id> --target minijinja`; the free `section-shell` layout primitive (`section-shell.css`, `td-base.css`, `token-bridge.css`, `_shared/section.html`, `_shared/fmt.html`, `_shared/icons.html`) comes along automatically.
+   - Load stylesheets in order: `token-bridge.css` → `td-base.css` → `section-shell.css` → block CSS (and any optional `<id>.js` with `defer`).
+   - Wrap sections with `_shared/section.html` (`width`, `edge`, `space`, `surface`, `inset`, `pattern`: strictly `none`, `dots`, or `glow`, `divider`, `layout`, `sticky`, `align`, `height`). Every block sits in `<div data-tdb="<id>">` (`@container/tdb`, `layoutContract: 2`) so it adapts to its container width, not the viewport.
+   - Use `npx @themesdev/cli diff` / `npx @themesdev/cli update` (SHA-256 lockfile in `.themesdev.json`) to pull upstream updates without overwriting local edits.
+5. Replace the demo copy and photos. A block's title is the made-up business it was filled in for (Nestwerk, Jackdaw, Bordje), not the user's.
 
-Free items install without an account or key. UI Pro items need the user's key from https://www.themes.dev/account/, sent to the server as `Authorization: Bearer <key>`. If an item is Pro and there is no key, say so and offer a free item that fits.
+189 free items plus `section-shell` install without an account or key. UI Pro items (2,738+) need the user's key from https://www.themes.dev/account/, sent to the server as `Authorization: Bearer <key>` (and `THEMESDEV_TOKEN` in the CLI). If an item is Pro and there is no key, say so and offer a free item that fits.

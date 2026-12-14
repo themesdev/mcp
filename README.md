@@ -5,8 +5,8 @@
 <h1 align="center">themes.dev UI for Cursor, Claude Code and any MCP client</h1>
 
 <p align="center">
-  Search, preview and install shadcn/ui blocks, components, app screens and page templates from your editor.<br>
-  160 free items need no account or key. UI Pro adds 1,800+ more.
+  Search, preview and install React/shadcn (4 primitive bases: Base UI, Radix UI, React Aria, vercel-labs/ui) and Rust / MiniJinja SSR blocks, components, app screens and page templates from your editor.<br>
+  189 free items (plus the free <code>section-shell</code> layout primitive) need no account or key. UI Pro adds 2,738+ items — including 2,260+ verified Rust / MiniJinja SSR templates with Tailwind v4 <code>@container/tdb</code> container queries.
 </p>
 
 <p align="center">
@@ -36,12 +36,20 @@ Ask for a section in plain words ("a pricing table with three plans", "a testimo
 
 | Tool | What it does |
 | --- | --- |
-| `search_items` | Finds items by purpose and look, best match first |
-| `list_items` | Lists items by access (free or Pro), kind (`ui`, `block`, `app`, `template`) and category |
-| `show_item` | Shows one item: layout, store screenshot and, when you may install it, the code |
-| `install_item` | Returns the exact `npx shadcn@latest add @themesdev/<name>` command and the `components.json` entry |
+| `search_items` | Finds items by purpose and look, best match first (optional `target: "minijinja"` filter) |
+| `list_items` | Lists items by `access` (`open` or `pro`), `kind` (`ui`, `block`, `app`, `template`, `skill`, `layout`), `category`, `target: "minijinja"`, or `containerQueries: true` |
+| `show_item` | Shows one item: layout, store screenshot and, when you may install it, the files and code for any target (`base`, `radix`, `aria`, `ui-sdk`, or `minijinja`) |
+| `install_item` | Returns the exact install command — `npx shadcn@latest add` / `npx @themesdev/cli add` and `components.json` for React, or `npx @themesdev/cli add <name> --target minijinja` (plus `section-shell` setup) for Rust / MiniJinja SSR |
 
-All four tools are read-only. The server never touches your files: your assistant runs the shadcn command in your project, where you can see it.
+All four tools are read-only. The server never touches your files: your assistant runs `npx @themesdev/cli` or `npx shadcn@latest` in your project, where you can see it.
+
+## Targets & features
+
+- **4 React primitive bases** (`base` Base UI, `radix` Radix UI, `aria` React Aria, `ui-sdk` vercel-labs/ui) — plus Astro and plain HTML.
+- **Rust / MiniJinja SSR (`--target minijinja`)** — server-rendered MiniJinja macros with token-only CSS (zero JS by default, optional CSP-safe progressive enhancement where needed), installed into Cargo projects without `package.json` or `components.json` via `npx @themesdev/cli`.
+- **Container queries (`@container/tdb`)** — blocks query their own container width (`layoutContract: 2`, `@scope ([data-tdb="<id>"])`), adapting cleanly inside sidebars, split columns, or full-bleed bands.
+- **`section-shell` layout primitive** — free, zero-JS layout wrapper (`section-shell.css`, `td-base.css`, `token-bridge.css`, `_shared/section.html`, `_shared/fmt.html`, `_shared/icons.html`) controlling width (`contained`, `narrow`, `wide`, `full`, `bleed-*`), vertical rhythm, surface bands (`plain`, `tinted`, `contrast`, `brand`), inset, patterns (`none`, `dots`, `glow`), dividers, and split layouts.
+- **`@themesdev/cli`** — first-class CLI with SHA-256 lockfile tracking (`.themesdev.json`), `diff`, safe `update` with conflict protection, and `--target minijinja` support (`--templates`, `--css`, `--js`, `--shared-prefix`, `--no-token-bridge`, `--demo`).
 
 ## Install
 

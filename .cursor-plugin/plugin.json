@@ -1,14 +1,14 @@
 {
   "name": "themesdev-ui",
   "displayName": "themes.dev UI",
-  "version": "1.2.0",
-  "description": "Search and install shadcn/ui blocks, components, app screens and page templates from themes.dev. 160 free items work without a key.",
+  "version": "1.4.0",
+  "description": "Search and install themes.dev UI blocks, components, app screens and page templates for React/shadcn (4 primitive bases: Base UI, Radix, React Aria, ui-sdk) and Rust/MiniJinja SSR (with @container/tdb container queries and section-shell). 189 free items plus section-shell work without a key.",
   "author": { "name": "themes.dev", "url": "https://www.themes.dev" },
   "homepage": "https://www.themes.dev/ai/?ref=cursor-directory",
   "repository": "https://github.com/themesdev/mcp",
   "license": "MIT",
   "logo": "assets/themesdev-logo-512.png",
-  "keywords": ["shadcn", "shadcn-ui", "react", "tailwind", "astro", "ui", "blocks", "components", "templates", "mcp"],
+  "keywords": ["shadcn", "shadcn-ui", "react", "base-ui", "radix", "react-aria", "tailwind", "container-queries", "rust", "minijinja", "ssr", "astro", "ui", "blocks", "components", "templates", "mcp"],
   "rules": "rules",
   "skills": "skills",
   "mcpServers": "mcp.json"
